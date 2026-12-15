@@ -304,7 +304,7 @@ export default function HirePage() {
                 React · Redux · Express · Node.js · PostgreSQL
               </p>
               <a
-                href="https://wanderwise-at.fly.dev/"
+                href="https://wanderwise.troxellendeavors.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm text-brand-gold hover:underline"
