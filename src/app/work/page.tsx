@@ -15,9 +15,21 @@ export const metadata: Metadata = {
   },
 }
 
+const terms = {
+  foundation: '$5,000',
+  custom: '$10,000',
+  fixes: '$300',
+  support: '$500/month',
+  contract: '$95/hour',
+  hosting: '$15–50/month',
+  booking: 'Now booking January 2027.',
+  availability: 'I work with a small number of clients so I can give each project my full attention. I can usually start small fixes within a few business days.',
+}
+
 const packages = [
   {
     name: 'Professional Foundation',
+    price: `From ${terms.foundation}`,
     platform: 'WordPress',
     tag: null,
     best: 'Best for getting a professional presence launched quickly with full content control.',
@@ -44,6 +56,7 @@ const packages = [
   },
   {
     name: 'Custom Build',
+    price: `From ${terms.custom}`,
     platform: 'Next.js / React',
     tag: 'Maximum Performance',
     best: 'Best for firms that want a fully custom, high-performance site with advanced functionality.',
@@ -72,11 +85,19 @@ const packages = [
 const faqs = [
   {
     q: 'How does pricing work?',
-    a: "Every project is scoped and priced based on your specific needs. I'll send a clear, fixed-price proposal after our discovery call - no hourly billing surprises. Payment is structured in milestones: deposit to start, midpoint, and launch.",
+    a: `Professional Foundation starts at ${terms.foundation} and Custom Build starts at ${terms.custom}. After a discovery call, I send a written scope and fixed price for your website build. You pay a deposit to start, then make payments at the midpoint and launch. Smaller fixes start at ${terms.fixes} and I quote them up front. Contract development is billed at ${terms.contract}.`,
+  },
+  {
+    q: 'How soon can we start?',
+    a: `${terms.booking} ${terms.availability}`,
+  },
+  {
+    q: 'What if I need changes after launch?',
+    a: `For 30 days after launch, I fix defects in the agreed website build at no charge. I quote new features, content changes, and issues caused by third-party services separately unless your support plan covers them.`,
   },
   {
     q: 'Do I have to pay a monthly fee after launch?',
-    a: 'No platform fees. Your only ongoing cost is hosting - typically $15–50/month depending on your setup, paid directly to the host. Support is available hourly if you need updates, or you can manage content yourself.',
+    a: `No monthly payment to me is required. You pay your hosting provider directly, typically ${terms.hosting}. I can help with updates by the hour or manage your site through an optional support plan starting at ${terms.support}.`,
   },
   {
     q: 'How is this different from Wix or those $300/month real estate platforms?',
@@ -121,6 +142,14 @@ export default function WorkPage() {
         </a>
       </div>
 
+      {/* Availability */}
+      <section className="mb-16 rounded-2xl border border-brand-gold/30 bg-brand-slate/30 p-6">
+        <p className="text-sm text-brand-muted leading-relaxed">
+          <span className="font-semibold text-white">{terms.booking}</span>{' '}
+          {terms.availability}
+        </p>
+      </section>
+
       {/* Why Work With Me */}
       <section className="mb-16">
         <h2 className="font-serif text-2xl font-bold text-white mb-8">Why Work With Me</h2>
@@ -134,7 +163,7 @@ export default function WorkPage() {
             {
               icon: '🔑',
               title: 'You own what I build',
-              body: 'No monthly platform fees. No vendor lock-in. Ongoing hosting typically runs $15–50/month - paid directly to the host. The site is yours, forever.',
+              body: `You own your site and choose your host. Hosting typically costs ${terms.hosting}, paid directly to the provider.`,
             },
             {
               icon: '⚙️',
@@ -298,8 +327,8 @@ export default function WorkPage() {
               title: 'WanderWise',
               desc: 'Full product redesign - custom design system, interactive maps, itinerary builder.',
               tag: 'Product Design',
-              link: 'https://wanderwise-at.fly.dev/',
-              linkLabel: 'Live Demo',
+              link: 'https://wanderwise.troxellendeavors.com/',
+              linkLabel: 'View Live App',
             },
             {
               img: '/grafana-portfolio.png',
@@ -354,7 +383,7 @@ export default function WorkPage() {
           attention to design is what I bring to client work.
         </p>
         <a
-          href="https://wanderwise-at.fly.dev/"
+          href="https://wanderwise.troxellendeavors.com/"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-sm text-brand-gold hover:underline"
@@ -371,7 +400,7 @@ export default function WorkPage() {
           we&apos;ll tailor the scope and price to what you actually need.
         </p>
         <div className="grid gap-6 sm:grid-cols-2">
-          {packages.map(({ name, platform, tag, best, timeline, includes, addons }) => (
+          {packages.map(({ name, price, platform, tag, best, timeline, includes, addons }) => (
             <div
               key={name}
               className={`relative flex flex-col rounded-2xl border p-6 ${
@@ -387,7 +416,8 @@ export default function WorkPage() {
               )}
               <div className="mb-4">
                 <h3 className="font-serif text-lg font-bold text-white">{name}</h3>
-                <span className="inline-block mt-1 rounded-full border border-white/20 px-2.5 py-0.5 text-xs text-brand-muted">
+                <p className="mt-1 text-base font-semibold text-brand-gold">{price}</p>
+                <span className="inline-block mt-2 rounded-full border border-white/20 px-2.5 py-0.5 text-xs text-brand-muted">
                   {platform}
                 </span>
               </div>
@@ -421,8 +451,33 @@ export default function WorkPage() {
           ))}
         </div>
         <p className="mt-4 text-xs text-brand-muted/50 text-center">
-          All projects: fixed price · milestone payments · you own everything at final payment.
+          Website builds have a fixed price and milestone payments. You own the site after final payment.
         </p>
+        <div className="mt-6 grid gap-6 sm:grid-cols-3">
+          {[
+            {
+              title: 'Website Fixes & Improvements',
+              price: `From ${terms.fixes}`,
+              body: 'Something broken, slow, or outdated on your Squarespace, WordPress, or custom site? Layout fixes, mobile issues, form and booking problems, speed and SEO basics - small, scoped, and quoted up front. Typically 2-5 business days.',
+            },
+            {
+              title: 'Ongoing Support',
+              price: `From ${terms.support}`,
+              body: 'I manage hosting, maintenance, monitoring, and backups. You get up to four hours of improvements each month and a monthly summary. I quote extra work separately. You pay the host directly. Pause or cancel with 30 days’ notice.',
+            },
+            {
+              title: 'Contract Development',
+              price: terms.contract,
+              body: 'I work remotely with teams that need full-stack development, from part-time support to dedicated project work. My stack includes React, Node.js, Python, FastAPI, and PostgreSQL.',
+            },
+          ].map(({ title, price, body }) => (
+            <div key={title} className="rounded-2xl border border-white/10 bg-brand-slate/30 p-6">
+              <h3 className="font-serif text-lg font-bold text-white">{title}</h3>
+              <p className="mt-1 text-base font-semibold text-brand-gold">{price}</p>
+              <p className="mt-3 text-sm text-brand-muted leading-relaxed">{body}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* FAQ */}
