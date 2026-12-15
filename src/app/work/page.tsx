@@ -15,10 +15,21 @@ export const metadata: Metadata = {
   },
 }
 
+const terms = {
+  foundation: '$5,000',
+  custom: '$10,000',
+  fixes: '$300',
+  support: '$500/month',
+  contract: '$95/hour',
+  hosting: '$15–50/month',
+  booking: 'Now booking January 2027.',
+  availability: 'I work with a small number of clients so I can give each project my full attention. I can usually start small fixes within a few business days.',
+}
+
 const packages = [
   {
     name: 'Professional Foundation',
-    price: 'From $5,000',
+    price: `From ${terms.foundation}`,
     platform: 'WordPress',
     tag: null,
     best: 'Best for getting a professional presence launched quickly with full content control.',
@@ -45,7 +56,7 @@ const packages = [
   },
   {
     name: 'Custom Build',
-    price: 'From $7,500',
+    price: `From ${terms.custom}`,
     platform: 'Next.js / React',
     tag: 'Maximum Performance',
     best: 'Best for firms that want a fully custom, high-performance site with advanced functionality.',
@@ -74,19 +85,19 @@ const packages = [
 const faqs = [
   {
     q: 'How does pricing work?',
-    a: "Website fixes start at $300 and are quoted before work begins. Professional Foundation websites start at $5,000 and Custom Builds at $7,500. Every project is scoped to your specific needs, and after our discovery call you get a written scope and a fixed price for that scope - no hourly billing surprises. Payment is structured in milestones: deposit to start, midpoint, and launch.",
+    a: `Professional Foundation starts at ${terms.foundation} and Custom Build starts at ${terms.custom}. After a discovery call, I send a written scope and fixed price for your website build. You pay a deposit to start, then make payments at the midpoint and launch. Smaller fixes start at ${terms.fixes} and I quote them up front. Contract development is billed at ${terms.contract}.`,
   },
   {
     q: 'How soon can we start?',
-    a: 'I am currently booking January 2027 for project work, and I take on one new project at a time so yours gets my full attention. Small fixes and improvements can usually start within a few business days.',
+    a: `${terms.booking} ${terms.availability}`,
   },
   {
     q: 'What if I need changes after launch?',
-    a: 'Every project includes 30 days of bug fixes after launch. Changes and new features after that are quoted as fixes or covered under an ongoing support plan, starting at $500/month with no long-term lock-in.',
+    a: `For 30 days after launch, I fix defects in the agreed website build at no charge. I quote new features, content changes, and issues caused by third-party services separately unless your support plan covers them.`,
   },
   {
     q: 'Do I have to pay a monthly fee after launch?',
-    a: 'No platform fees. Your only ongoing cost is hosting - typically $15–50/month depending on your setup, paid directly to the host. Support is available hourly or through an optional support plan from $500/month if you need updates, or you can manage content yourself.',
+    a: `No monthly payment to me is required. You pay your hosting provider directly, typically ${terms.hosting}. I can help with updates by the hour or manage your site through an optional support plan starting at ${terms.support}.`,
   },
   {
     q: 'How is this different from Wix or those $300/month real estate platforms?',
@@ -134,9 +145,8 @@ export default function WorkPage() {
       {/* Availability */}
       <section className="mb-16 rounded-2xl border border-brand-gold/30 bg-brand-slate/30 p-6">
         <p className="text-sm text-brand-muted leading-relaxed">
-          <span className="font-semibold text-white">Now booking January 2027.</span>{' '}
-          I take on one new project at a time so yours gets my full attention.
-          Small fixes and improvements can usually start within a few business days.
+          <span className="font-semibold text-white">{terms.booking}</span>{' '}
+          {terms.availability}
         </p>
       </section>
 
@@ -153,7 +163,7 @@ export default function WorkPage() {
             {
               icon: '🔑',
               title: 'You own what I build',
-              body: 'No monthly platform fees. No vendor lock-in. Ongoing hosting typically runs $15–50/month - paid directly to the host. The site is yours, forever.',
+              body: `You own your site and choose your host. Hosting typically costs ${terms.hosting}, paid directly to the provider.`,
             },
             {
               icon: '⚙️',
@@ -318,7 +328,7 @@ export default function WorkPage() {
               desc: 'Full product redesign - custom design system, interactive maps, itinerary builder.',
               tag: 'Product Design',
               link: 'https://wanderwise.troxellendeavors.com/',
-              linkLabel: 'Live Demo',
+              linkLabel: 'View Live App',
             },
             {
               img: '/grafana-portfolio.png',
@@ -441,24 +451,24 @@ export default function WorkPage() {
           ))}
         </div>
         <p className="mt-4 text-xs text-brand-muted/50 text-center">
-          All projects: fixed price · milestone payments · you own everything at final payment.
+          Website builds have a fixed price and milestone payments. You own the site after final payment.
         </p>
         <div className="mt-6 grid gap-6 sm:grid-cols-3">
           {[
             {
               title: 'Website Fixes & Improvements',
-              price: 'From $300',
+              price: `From ${terms.fixes}`,
               body: 'Something broken, slow, or outdated on your Squarespace, WordPress, or custom site? Layout fixes, mobile issues, form and booking problems, speed and SEO basics - small, scoped, and quoted up front. Typically 2-5 business days.',
             },
             {
               title: 'Ongoing Support',
-              price: 'From $500/month',
-              body: 'Updates, fixes, hosting, and small improvements handled for you, with a monthly summary of what was done. No long-term lock-in - pause or cancel with 30-day notice.',
+              price: `From ${terms.support}`,
+              body: 'I manage hosting, maintenance, monitoring, and backups. You get up to four hours of improvements each month and a monthly summary. I quote extra work separately. You pay the host directly. Pause or cancel with 30 days’ notice.',
             },
             {
               title: 'Contract Development',
-              price: '$95/hour',
-              body: 'Need an engineer, not a website? I am available for contract full-stack development - React, Node.js, Python/FastAPI, PostgreSQL - remote, 10-20 hours per week.',
+              price: terms.contract,
+              body: 'I work remotely with teams that need full-stack development, from part-time support to dedicated project work. My stack includes React, Node.js, Python, FastAPI, and PostgreSQL.',
             },
           ].map(({ title, price, body }) => (
             <div key={title} className="rounded-2xl border border-white/10 bg-brand-slate/30 p-6">

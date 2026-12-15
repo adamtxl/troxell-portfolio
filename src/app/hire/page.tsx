@@ -309,7 +309,7 @@ export default function HirePage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm text-brand-gold hover:underline"
               >
-                Live Demo <ExternalLink size={13} />
+                View Live App <ExternalLink size={13} />
               </a>
             </div>
           </div>
