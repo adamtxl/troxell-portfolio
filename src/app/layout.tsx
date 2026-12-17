@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   description:
     'Full-stack engineer and hands-on former CTO. I build production systems across web, data, and IoT.',
-  metadataBase: new URL('https://troxellendeavors.com'),
+  metadataBase: new URL('https://www.troxellendeavors.com'),
   alternates: {
     canonical: '/',
   },
