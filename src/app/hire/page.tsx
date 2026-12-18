@@ -1,18 +1,25 @@
-import type { Metadata } from 'next'
+import type { Metadata, ResolvingMetadata } from 'next'
 import { Download, Mail, Linkedin, Github, ExternalLink } from 'lucide-react'
 
-export const metadata: Metadata = {
+export async function generateMetadata(
+  _props: Record<string, never>,
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const parentMetadata = await parent;
+  return {
   title: 'Hire Me: Senior Full-Stack Engineer',
   description:
     'Full-stack engineer and hands-on former CTO open to senior roles. IoT platforms, React, FastAPI, PostgreSQL, TypeScript.',
   alternates: {
     canonical: '/hire',
   },
-  openGraph: {
-    type: 'website',
+    openGraph: {
+      type: 'website',
     url: '/hire',
-    siteName: 'Adam Troxell',
-  },
+      siteName: 'Adam Troxell',
+      images: parentMetadata.openGraph?.images,
+    },
+  };
 }
 
 export default function HirePage() {

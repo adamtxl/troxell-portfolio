@@ -1,18 +1,25 @@
-import type { Metadata } from 'next'
+import type { Metadata, ResolvingMetadata } from 'next'
 import { ExternalLink } from 'lucide-react'
 
-export const metadata: Metadata = {
+export async function generateMetadata(
+  _props: Record<string, never>,
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const parentMetadata = await parent;
+  return {
   title: 'Technology Consulting',
   description:
     'Vendor-neutral technology advice for businesses without an IT department. Software evaluation, tech stack audits, platform migrations, and integrations, backed by nine years in real estate technology.',
   alternates: {
     canonical: '/consulting',
   },
-  openGraph: {
-    type: 'website',
+    openGraph: {
+      type: 'website',
     url: '/consulting',
-    siteName: 'Adam Troxell',
-  },
+      siteName: 'Adam Troxell',
+      images: parentMetadata.openGraph?.images,
+    },
+  };
 }
 
 // No scheduling tool (Cal.com, Calendly, SavvyCal, etc.) is wired up yet, so this
