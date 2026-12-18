@@ -34,6 +34,9 @@ export const metadata: Metadata = {
     url: '/',
     siteName: 'Adam Troxell',
   },
+  twitter: {
+    card: 'summary_large_image',
+  },
 }
 
 export default function RootLayout({
