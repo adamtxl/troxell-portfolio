@@ -1,18 +1,25 @@
-import type { Metadata } from 'next'
+import type { Metadata, ResolvingMetadata } from 'next'
 import { ExternalLink, CheckCircle, Plus } from 'lucide-react'
 
-export const metadata: Metadata = {
+export async function generateMetadata(
+  _props: Record<string, never>,
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const parentMetadata = await parent;
+  return {
   title: 'Web Development & Custom Builds',
   description:
     'Custom websites and web apps for businesses of any size. Fixed-price projects, production-grade engineering, no agency markup. You own everything.',
   alternates: {
     canonical: '/work',
   },
-  openGraph: {
-    type: 'website',
+    openGraph: {
+      type: 'website',
     url: '/work',
-    siteName: 'Adam Troxell',
-  },
+      siteName: 'Adam Troxell',
+      images: parentMetadata.openGraph?.images,
+    },
+  };
 }
 
 const terms = {
