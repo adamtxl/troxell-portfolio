@@ -25,7 +25,7 @@ export async function generateMetadata(
 // No scheduling tool (Cal.com, Calendly, SavvyCal, etc.) is wired up yet, so this
 // falls back to a mailto inquiry. Swap in a booking URL here when one exists, and
 // open it in a new tab with rel="noopener noreferrer".
-const CONSULTING_CTA_URL = 'mailto:adam@troxellendeavors.com?subject=Consulting%20Inquiry'
+const CONSULTING_CTA_URL = 'https://cal.com/adamtxl/fit-call'
 
 const painPoints = [
   'You pay for a CRM, a website platform, an email tool, and a scheduling app, and none of them talk to each other.',

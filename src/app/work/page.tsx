@@ -142,7 +142,7 @@ export default function WorkPage() {
           clients to contact you.
         </p>
         <a
-          href="mailto:adam@troxellendeavors.com?subject=Website%20Project%20Inquiry"
+          href="https://cal.com/adamtxl/fit-call"
           className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand-gold px-6 py-2.5 text-sm font-semibold text-brand-navy hover:bg-brand-gold-light transition-colors"
         >
           Let&apos;s talk about your project →
@@ -352,7 +352,7 @@ export default function WorkPage() {
               title: 'Jesse Harlow Portfolio',
               desc: 'Custom developer portfolio - modern design, project showcases, built in Next.js.',
               tag: 'In Progress',
-              link: 'mailto:adam@troxellendeavors.com?subject=Website%20Project%20Inquiry',
+              link: 'https://cal.com/adamtxl/fit-call',
               linkLabel: 'Start a project',
             },
           ].map(({ img, alt, title, desc, tag, link, linkLabel }) => (
@@ -508,7 +508,7 @@ export default function WorkPage() {
         <h2 className="font-serif text-2xl font-bold text-white mb-2">Let&apos;s Talk</h2>
         <p className="text-brand-muted mb-6">No pressure, no commitment. Tell me what you&apos;re working on.</p>
         <a
-          href="mailto:adam@troxellendeavors.com?subject=Website%20Project%20Inquiry"
+          href="https://cal.com/adamtxl/fit-call"
           className="inline-flex items-center gap-2 rounded-full bg-brand-gold px-6 py-2.5 text-sm font-semibold text-brand-navy hover:bg-brand-gold-light transition-colors"
         >
           Start the conversation →
