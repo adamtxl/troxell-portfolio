@@ -23,6 +23,7 @@ export async function generateMetadata(
 }
 
 const terms = {
+  starter: '$1,250',
   foundation: '$5,000',
   custom: '$10,000',
   fixes: '$300',
@@ -34,6 +35,26 @@ const terms = {
 }
 
 const packages = [
+  {
+    name: 'One-Page Starter',
+    price: `From ${terms.starter}`,
+    platform: 'Next.js / React',
+    tag: null,
+    best: 'Best for a small business that needs one clean page customers can find on Google.',
+    timeline: '1-2 weeks from content delivery',
+    includes: [
+      'One page: what you do, menu or services, hours, location, contact',
+      'Mobile friendly and fast',
+      'Shows up on Google with your hours and location',
+      'Fixed price quoted up front, you own it after final payment',
+      '30-day defect coverage',
+    ],
+    addons: [
+      'Extra pages',
+      'Online ordering or booking links',
+      'Photo gallery',
+    ],
+  },
   {
     name: 'Professional Foundation',
     price: `From ${terms.foundation}`,
